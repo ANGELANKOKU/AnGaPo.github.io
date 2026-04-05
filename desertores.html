@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atención a Personal Desertor</title>
+
+<style>
+
+:root {
+    --verde: #0f5c4b;
+    --verde-oscuro: #0c4a3c;
+    --fondo: #e8f5f1;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    background: var(--verde);
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-btn {
+    font-size: 22px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100%;
+    background: var(--verde);
+    color: white;
+    padding-top: 60px;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar a:hover {
+    background: var(--verde-oscuro);
+}
+
+.container {
+    padding: 15px;
+}
+
+.card {
+    display: none;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.card.active {
+    display: block;
+}
+
+h2 {
+    color: var(--verde);
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--verde);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+iframe {
+    width: 100%;
+    height: 250px;
+    border: none;
+    border-radius: 12px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    color: #555;
+}
+
+.img-info {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    Atención a Personal Militar Desertor
+</header>
+
+<!-- MENU -->
+<div id="sidebar" class="sidebar">
+    <a href="#" onclick="showSection('inicio')">🏠 Inicio</a>
+    <a href="#" onclick="showSection('quienes')">👤 Información</a>
+    <a href="#" onclick="showSection('servicios')">🛠 Servicios</a>
+    <a href="#" onclick="showSection('requisitos')">📄 Requisitos</a>
+    <a href="#" onclick="showSection('ubicacion')">📍 Ubicación</a>
+    <a href="#" onclick="showSection('contacto')">📧 Contacto</a>
+</div>
+
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<div class="container">
+
+<!-- INICIO -->
+<div id="inicio" class="card active">
+    <h2>Bienvenido</h2>
+    <p>Seleccione una opción del menú para consultar la información.</p>
+</div>
+
+<!-- INFORMACION -->
+<div id="quienes" class="card">
+    <h2>¿Quiénes somos?</h2>
+
+    <img class="img-info" 
+    src="https://lh3.googleusercontent.com/d/1euFJZNM2uGVpPxQZQ5Z4s3jGf5M6dQas"
+    loading="lazy">
+
+    <p>
+    La Dirección General de Policía Militar brinda orientación al personal en situación de deserción para facilitar su regularización conforme a la normativa vigente.
+    </p>
+</div>
+
+<!-- SERVICIOS -->
+<div id="servicios" class="card">
+    <h2>Servicios</h2>
+    <ul>
+        <li>Orientación administrativa</li>
+        <li>Información sobre regularización</li>
+        <li>Asesoría documental</li>
+    </ul>
+</div>
+
+<!-- REQUISITOS -->
+<div id="requisitos" class="card">
+    <h2>Requisitos</h2>
+    <ul>
+        <li>Identificación oficial</li>
+        <li>Datos de servicio</li>
+        <li>Documentación disponible</li>
+    </ul>
+</div>
+
+<!-- UBICACION -->
+<div id="ubicacion" class="card">
+    <h2>📍 Cómo llegar</h2>
+    <p>Lomas de Sotelo, Miguel Hidalgo, CDMX</p>
+
+    <!-- BOTÓN FUNCIONAL -->
+    <a class="btn" 
+    href="https://www.google.com/maps?q=19.4516,-99.2140"
+    target="_blank">
+    🚗 Abrir en Google Maps
+    </a>
+
+    <!-- NAVEGACIÓN -->
+    <a class="btn" 
+    href="https://www.google.com/maps/dir/?api=1&destination=19.4516,-99.2140"
+    target="_blank">
+    🧭 Iniciar navegación
+    </a>
+
+    <br>
+
+    <!-- MAPA -->
+    <iframe 
+    src="https://maps.google.com/maps?q=19.4516,-99.2140&output=embed">
+    </iframe>
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto" class="card">
+    <h2>Contacto</h2>
+    <p>📧 atencion@institucion.gob.mx</p>
+    <p>⏰ Lunes a Viernes 09:00 - 18:00</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Dirección General de Policía Militar
+</footer>
+
+<script>
+
+function toggleMenu() {
+    let sidebar = document.getElementById("sidebar");
+    let overlay = document.getElementById("overlay");
+
+    if (sidebar.style.left === "0px") {
+        sidebar.style.left = "-260px";
+        overlay.style.width = "0";
+    } else {
+        sidebar.style.left = "0px";
+        overlay.style.width = "100%";
+    }
+}
+
+function showSection(id) {
+    let sections = document.querySelectorAll(".card");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    toggleMenu();
+}
+
+</script>
+
+</body>
+</html>
